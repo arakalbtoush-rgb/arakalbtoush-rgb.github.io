@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحاضرات العامة</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #F8FBFF;
+            margin: 0;
+        }
+
+        /* الهيدر */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: linear-gradient(135deg, #9BC6E8, #6FCF97);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2F3E50;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #2F3E50;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        .active {
+            border-bottom: 2px solid #2F3E50;
+            padding-bottom: 5px;
+        }
+
+        /* شبكة المحاضرات */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 30px 8% 50px;
+            margin-top: 0;
+        }
+
+        /* البطاقات */
+        .video-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: .3s;
+            text-align: center;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .video-card h3 {
+            color: #4A90E2;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .video-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #6FCF97, #4A90E2, #FF8A65);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .video-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">النفس المطمئنة</div>
+        <nav>
+            <a href="index.html">
+الرئيسية
+</a>
+            <a href="الدورات.html">الدورات</a>
+            <a href="من نحن.html">من نحن</a>
+            <a href="lectures.html" class="active">المحاضرات العامة</a>
+        </nav>
+    </header>
+
+    <section class="video-grid">
+        <div class="video-card">
+            <h3>أنثى مطمئنة</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=sK9RVO6kBn4">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>الصلاة التي لا تعرفها!</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=2G0UXB7Td38">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>هل تريد أن تعرف ملخص القرآن؟</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=VAkePH1xx5I">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>احذر .. الحياة الدنيا خداعة!!</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=aK8cBU6hJ0M">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>كيف نستعد لرمضان</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=bBhs5uT4ksA">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>من الفوضى إلى الإنجاز - بوصلتك نحو التخطيط المرن</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=qTwnmD4E7TI">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>بوصلة الطالبة الجامعية</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=rQ4JWEHBaZ0">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>الرجولة والقِوامة</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=55PG0BrIqbs">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>بوصلة الأم</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=gBUDg2cqGEA">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>فقه الأدوار</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=6pchkK1FvQE">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>رسالة متعلّقة بالزواج وأهدافه</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=FwmsVtE59tA">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>بوصلة الأخصائي النفسي 2</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=Q-bDvtSC_Eg">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>أين أنت من الأحداث؟</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=LbZC5nmGpHA">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>أنا في حيرة!! كيف أنصر إخواننا في غزة؟؟</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=A1CJfjI4v58">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>كيف أطمئن في الجامعة؟</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=CwUThq2-LTM">مشاهدة المحاضرة</a>
+        </div>
+        <div class="video-card">
+            <h3>أشهر الأخطاء في تربية الأبناء</h3>
+            <a class="video-btn" target="_blank" href="https://www.youtube.com/watch?v=b0hOXp3vPAM">مشاهدة المحاضرة</a>
+        </div>
+    </section>
+</body>
+
+</html>

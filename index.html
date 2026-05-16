@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>مركز النفس المطمئنة | الرئيسية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+#chatBtn{
+position:fixed;
+bottom:20px;
+left:20px;
+width:65px;
+height:65px;
+border:none;
+border-radius:50%;
+background:#6FCF97;
+font-size:28px;
+cursor:pointer;
+z-index:999;
+}
+
+#chatBox{
+display:none;
+position:fixed;
+bottom:100px;
+left:20px;
+width:360px;
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 30px rgba(0,0,0,.2);
+z-index:999;
+}
+
+#chatHeader{
+padding:15px;
+background:linear-gradient(135deg,#6FCF97,#4A90E2);
+color:white;
+font-weight:bold;
+text-align:center;
+}
+
+#messages{
+height:320px;
+overflow:auto;
+padding:10px;
+background:#fafafa;
+}
+
+.bot,.user{
+padding:12px;
+margin:8px;
+border-radius:12px;
+line-height:1.8;
+max-width:85%;
+}
+
+.bot{
+background:#eee;
+}
+
+.user{
+background:#d7f7dd;
+margin-right:auto;
+}
+
+.chat-input{
+display:flex;
+padding:10px;
+gap:8px;
+}
+
+.chat-input input{
+flex:1;
+padding:12px;
+border:1px solid #ddd;
+border-radius:10px;
+}
+
+.chat-input button{
+padding:12px;
+border:none;
+background:#6FCF97;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+النفس المطمئنة
+</div>
+
+<nav>
+
+<a href="index.html">
+الرئيسية
+</a>
+
+<a href="الدورات.html">
+الدورات
+</a>
+
+<a href="من نحن.html">
+من نحن
+</a>
+
+<a href="lectures.html">
+المحاضرات العامة
+</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h1>
+النفس المطمئنة
+</h1>
+<p>
+تأصيل - اتزان - حكمة
+</p>
+<p>
+نفس مطمئنة تثمر أسرة مطمئنة
+</p>
+</div>
+</section>
+
+<footer>
+© 2026 مركز النفس المطمئنة
+</footer>
+
+<button id="chatBtn">
+💬
+</button>
+
+<div id="chatBox">
+<div id="chatHeader">
+مرشد النفس المطمئنة 🌷
+</div>
+
+<div id="messages">
+<div class="bot">
+مرحبًا بك في مركز النفس المطمئنة 🌸<br>
+                أنا هنا لمساعدتك في معرفة تفاصيل الدورات (الأسعار، المحاور، الساعات) أو اقتراح الدورة الأنسب لك.</div>
+</div>
+
+<div class="chat-input">
+<input
+id="userInput"
+placeholder="اكتب سؤالك...">
+<button onclick="sendMessage()">
+إرسال
+</button>
+</div>
+</div>
+
+<script>
+
+let stage="";
+let lastCourse="";
+
+chatBtn.onclick=function(){
+chatBox.style.display=
+chatBox.style.display==="block"
+?
+"none"
+:
+"block";
+};
+
+const courses={
+"كيف اقوي ارادتي":{
+price:"400 دولار",
+hours:"84 ساعة",
+lectures:"28 محاضرة",
+topics:"علاج الكسل، الانضباط، الإنجاز",
+keywords:["كسل","ارادة","تسويف"]
+},
+"نفسي كيف افهمها وازكيها":{
+price:"450 دولار",
+hours:"102 ساعة",
+lectures:"34 محاضرة",
+topics:"القلق، الوسواس، الاكتئاب",
+keywords:["قلق","اكتئاب","وسواس"]
+},
+"اسر مطمئنة في زواجها":{
+price:"170 دولار",
+hours:"39 ساعة",
+lectures:"13 محاضرة",
+topics:"الخلافات الزوجية والتفاهم",
+keywords:["زواج"]
+},
+"بين الانصاف والظلم":{
+price:"40 دولار",
+hours:"19 ساعة",
+lectures:"5 محاضرات",
+topics:"فقه الاختلاف، الإنصاف، العدل",
+keywords:["اختلاف","عدل","انصاف"]
+},
+"دورة القلب اذا صلح": {
+price: "75 دولار",
+hours: "19 ساعة",
+lectures: "5 محاضرات",
+topics: "دورة عملية تعالج أمراض القلوب وأعمالها، وتساعدك على فهم التزكية ومحاسبة النفس، وبناء قلب سليم ينعكس أثره على السلوك، القرارات، والعلاقة مع الله والناس، بما يدعم الاستقامة الداخلية والوعي العملي في الحياة اليومية.",
+keywords: ["قلب", "تزكية"]
+},
+"قرة اعين 5": {
+price: "75 دولار",
+hours: "14 ساعة",
+lectures: "5 محاضرات",
+topics: "دورة عملية تساعد الوالدين على تربية الأبناء على تحمّل المسؤولية المالية، وبناء فهم صحي للمال، وتنمية الوعي بالاستهلاك والادخار واتخاذ القرار المالي، بما ينسجم مع مراحل نمو الطفل ويعزز الاستقلالية والانضباط السلوكي.",
+keywords: ["قرة اعين", "تربية"]
+},
+"قرة اعين 2": {
+price: "100 دولار",
+hours: "33 ساعة",
+lectures: "11 محاضرة",
+topics: "كيف أقوي علاقتي بأبنائي/ طلبتي. كيف احترم أبنائي/ طلبتي دون أن أُذهب هيبتي؟ الحب غير المشروط. التوقعات الإيجابية لا التوقعات الضاغطة.",
+keywords: ["قرة اعين", "تربية"]
+},
+"قرة اعين 3": {
+price: "115 دولار",
+hours: "36 ساعة",
+lectures: "12 محاضرة",
+topics: "التربية وغرس عقيدة وأخلاق الإسلام في نفوس الأطفال. كيف تبنى التصورات الصحيحة عن الإسلام لدى الأطفال؟",
+keywords: ["قرة اعين", "إسلام"]
+},
+"قرة اعين 1": {
+price: "155 دولار",
+hours: "45 ساعة",
+lectures: "15 محاضرة",
+topics: "لماذا نربّي؟ ما لا يسع المربي جهله علميًا وتطبيقيًا (خرافات التربية). كيف أعلم أني أصْلح للتربية؟",
+keywords: ["قرة اعين", "تربية"]
+},
+"قرة اعين 4": {
+price: "105 دولار",
+hours: "27 ساعة",
+lectures: "9 محاضرات",
+topics: "دورة عملية تساعد الوالدين على فهم الطباع الشخصيّة للأبناء، والتعامل مع اختلافاتهم في القوة والضعف.",
+keywords: ["قرة اعين", "تربية"]
+},
+"الحقني قبل كتب الكتاب": {
+price: "140 دولار",
+hours: "39 ساعة",
+lectures: "13 محاضرة",
+topics: "ما هو الزواج؟ خرافات الزواج والارتباط.",
+keywords: ["زواج"]
+},
+"فنون التعبير": {
+price: "45 دولار",
+hours: "13 ساعة",
+lectures: "3 محاضرات",
+topics: "دورة عملية تطوّر قدرتك على التعبير عن نفسك بوضوح ووعي.",
+keywords: ["تعبير"]
+},
+"القضاء والقدر": {
+price: "90 دولار",
+hours: "27 ساعة",
+lectures: "9 محاضرات",
+topics: "القضاء والقدر وإدارة ضغوط الحياة.",
+keywords: ["قضاء", "قدر"]
+},
+"التفكير السليم": {
+price: "450 دولار",
+hours: "102 ساعة",
+lectures: "34 محاضرة",
+topics: "كيف أفكر بشكل سليم؟ كيف أقترب من الحكمة؟",
+keywords: ["تفكير", "حكمة"]
+}
+};
+
+function bot(text){
+messages.innerHTML+=
+`
+<div class="bot">
+${text}
+</div>
+`;
+messages.scrollTop=
+messages.scrollHeight;
+}
+
+function sendMessage(){
+let input=userInput.value;
+let msg=input.toLowerCase();
+messages.innerHTML+=
+`
+<div class="user">
+${input}
+</div>
+`;
+
+/* رقم المركز */
+if(
+msg.includes("رقم")
+||
+msg.includes("تواصل")
+||
+msg.includes("هاتف")
+||
+msg.includes("واتساب")
+){
+bot(
+`
+📞 رقم المركز:
++962 7 9177 9610
+`
+);
+userInput.value="";
+return;
+}
+
+/* اقتراح */
+if(
+msg.includes("اقترح")
+||
+msg.includes("ساعدني")
+||
+msg.includes("مناسبة الي")
+||
+msg.includes("شو اخذ")
+||
+msg.includes("محتارة")
+){
+stage="interest";
+bot(
+`
+🌸 احكيلي أكثر:
+هل المشكلة:
+• قلق
+• زواج
+• كسل
+• تربية
+• اختلافات
+`
+);
+userInput.value="";
+return;
+}
+
+if(
+stage==="interest"
+){
+stage="";
+if(
+msg.includes("قلق")
+){
+lastCourse="نفسي كيف افهمها وازكيها";
+}
+else if(
+msg.includes("كسل")
+){
+lastCourse="كيف اقوي ارادتي";
+}
+else if(
+msg.includes("زواج")
+){
+lastCourse="اسر مطمئنة في زواجها";
+}
+else{
+lastCourse="بين الانصاف والظلم";
+}
+bot(
+`
+🌷 أرشح لك:
+${lastCourse}
+هل تريد السعر أو المحاور أو عدد المحاضرات؟
+`
+);
+userInput.value="";
+return;
+}
+
+/* فهم سياق */
+if(
+lastCourse!=="" &&
+(
+msg.includes("سعر")
+||
+msg.includes("قديش")
+)
+){
+bot(
+`
+💰 السعر:
+${courses[lastCourse].price}
+`
+);
+return;
+}
+
+if(
+lastCourse!=="" && msg.includes("محاور")
+){
+bot(
+`
+📖 المحاور:
+${courses[lastCourse].topics}
+`
+);
+return;
+}
+
+if(
+lastCourse!=="" && msg.includes("محاضرات")
+){
+bot(
+`
+📚 عدد المحاضرات:
+${courses[lastCourse].lectures}
+`
+);
+return;
+}
+
+if(
+lastCourse!=="" && msg.includes("ساعة")
+){
+bot(
+`
+⏰ المدة:
+${courses[lastCourse].hours}
+`
+);
+return;
+}
+
+/* البحث بالدورات */
+for(
+let course in courses
+){
+if(
+msg.includes(course) ||
+courses[course].keywords.some(k=> msg.includes(k))
+){
+lastCourse=course;
+bot(
+`
+🌸 ${course}
+💰 السعر:
+${courses[course].price}
+📚 المحاضرات:
+${courses[course].lectures}
+⏰ المدة:
+${courses[course].hours}
+📖 المحاور:
+${courses[course].topics}
+`
+);
+return;
+}
+}
+
+if(
+msg.includes("مرحبا") ||
+msg.includes("السلام")
+){
+bot(
+"🌷 أهلاً بك"
+);
+return;
+}
+
+if(
+msg.includes("شكرا")
+){
+bot(
+"🌸 على الرحب والسعة"
+);
+return;
+}
+
+bot(
+`
+🌷 لم أفهم تمامًا.
+جرب:
+• اقترح دورة
+• شو رقم المركز
+• شو محاور دورة معينة
+`
+);
+userInput.value="";
+}
+
+userInput.addEventListener("keypress", function(e){
+if(e.key==="Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
